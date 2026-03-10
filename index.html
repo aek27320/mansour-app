@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="منصور أسفار">
+<meta name="application-name" content="منصور أسفار">
+<meta name="theme-color" content="#C9A84C">
+<meta name="msapplication-TileColor" content="#080C18">
+<meta name="msapplication-TileImage" content="icons/icon-144.png">
+<meta name="description" content="وكالة منصور بن نونة للأسفار والنقل — بلدية حجاج، ولاية مستغانم">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<title>منصور بن نونة للأسفار — مستغانم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-l:#E8C96A;--gold-d:#9A7A2F;--deep:#080C18;--navy:#0D1B3E;--card:rgba(13,27,62,.88);--white:#F8F4EC;--muted:#7A8BAA;--green:#2ECC71;--red:#E74C3C;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--deep);color:var(--white);overflow-x:hidden;}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.p{position:absolute;border-radius:50%;animation:drift linear infinite;}
+@keyframes drift{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20px) rotate(720deg);opacity:0}}
+.ticker-wrap{background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-d));height:36px;overflow:hidden;position:relative;z-index:50;}
+.ticker-track{display:flex;align-items:center;height:100%;white-space:nowrap;animation:tickMove 30s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tickMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.t-item{color:var(--deep);font-weight:700;font-size:.82rem;padding:0 3rem;display:inline-flex;align-items:center;gap:.5rem;}
+nav{position:sticky;top:0;z-index:100;background:rgba(8,12,24,.97);backdrop-filter:blur(24px);border-bottom:1px solid rgba(201,168,76,.18);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-em{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-d));display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 0 22px rgba(201,168,76,.45);}
+.nav-br{font-size:1rem;font-weight:700;color:var(--gold);line-height:1.1;}
+.nav-sb{font-size:.67rem;color:var(--muted);}
+.nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:600;transition:color .25s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--deep)!important;padding:7px 18px;border-radius:24px;font-weight:800!important;font-size:.83rem!important;}
+.live-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.4);color:var(--green);padding:3px 12px;border-radius:20px;font-size:.75rem;font-weight:700;}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:68px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 40%,rgba(13,27,62,.85),transparent),linear-gradient(180deg,#080C18 0%,#0D1B3E 50%,#080C18 100%);}
+.h-orb{position:absolute;border-radius:50%;filter:blur(90px);animation:floatO 9s ease-in-out infinite;}
+.o1{width:520px;height:520px;background:radial-gradient(circle,rgba(201,168,76,.13),transparent 70%);top:5%;left:-15%;}
+.o2{width:380px;height:380px;background:radial-gradient(circle,rgba(13,27,62,.9),transparent 70%);bottom:5%;right:-12%;animation-delay:4s;}
+@keyframes floatO{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:920px;}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.35);color:var(--gold);padding:6px 20px;border-radius:20px;font-size:.82rem;font-weight:600;margin-bottom:1.5rem;animation:fD .8s ease both;}
+.h-title{font-family:'Amiri',serif;font-size:clamp(2.4rem,5.5vw,4.8rem);line-height:1.2;margin-bottom:.6rem;animation:fU .8s ease .2s both;}
+.h-title span{color:var(--gold);}
+.h-sub{font-size:clamp(.95rem,1.8vw,1.3rem);color:var(--muted);margin-bottom:2.5rem;font-weight:300;animation:fU .8s ease .4s both;}
+.h-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fU .8s ease .6s both;}
+.h-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;animation:fU .8s ease .8s both;}
+.stat-n{font-family:'Amiri',serif;font-size:2.4rem;font-weight:700;color:var(--gold);display:block;}
+.stat-l{font-size:.82rem;color:var(--muted);}
+@keyframes fU{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fD{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--deep);padding:13px 34px;border-radius:50px;font-size:.97rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 26px rgba(201,168,76,.32);font-family:'Cairo',sans-serif;}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 8px 36px rgba(201,168,76,.5);}
+.btn-o{background:transparent;color:var(--gold);padding:13px 34px;border-radius:50px;font-size:.97rem;font-weight:700;text-decoration:none;border:2px solid var(--gold);cursor:pointer;transition:all .3s;font-family:'Cairo',sans-serif;}
+.btn-o:hover{background:rgba(201,168,76,.1);transform:translateY(-3px);}
+section{position:relative;z-index:2;}
+.sec-wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem;}
+.sec-hd{text-align:center;margin-bottom:3rem;}
+.sec-lbl{display:inline-block;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:.7rem;}
+.sec-ttl{font-family:'Amiri',serif;font-size:clamp(1.7rem,3.5vw,2.8rem);margin-bottom:.7rem;}
+.sec-dsc{color:var(--muted);font-size:.95rem;max-width:480px;margin:0 auto;}
+.divider{width:55px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-d));margin:.8rem auto 1.4rem;border-radius:2px;}
+.search-wrap{padding:1.5rem 1.5rem 0;display:flex;justify-content:center;position:relative;z-index:10;}
+.search-card{background:var(--card);backdrop-filter:blur(22px);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:1.8rem;width:100%;max-width:920px;box-shadow:0 20px 56px rgba(0,0,0,.4);}
+.stabs{display:flex;gap:.7rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.stab{padding:7px 18px;border-radius:24px;border:1px solid rgba(201,168,76,.28);background:transparent;color:var(--muted);font-family:'Cairo',sans-serif;font-size:.85rem;cursor:pointer;transition:all .3s;}
+.stab.act,.stab:hover{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:700;}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;}
+.sf label{font-size:.78rem;color:var(--muted);font-weight:600;display:block;margin-bottom:5px;}
+.sf input,.sf select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:9px 13px;color:var(--white);font-family:'Cairo',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;}
+.sf input:focus,.sf select:focus{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.sf select option{background:var(--navy);}
+.sbtn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--deep);border:none;border-radius:10px;padding:11px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .3s;}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(201,168,76,.4);}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.4rem;}
+.card{background:var(--card);border:1px solid rgba(201,168,76,.14);border-radius:16px;overflow:hidden;transition:all .35s;cursor:pointer;}
+.card:hover{transform:translateY(-7px);border-color:rgba(201,168,76,.45);box-shadow:0 18px 48px rgba(0,0,0,.35);}
+.card-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;}
+.card-badge{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--deep);padding:3px 11px;border-radius:18px;font-size:.72rem;font-weight:700;}
+.badge-hot{background:var(--red)!important;color:#fff!important;}
+.card-body{padding:1.1rem;}
+.card-ctr{font-size:.78rem;color:var(--gold);font-weight:600;}
+.card-nm{font-family:'Amiri',serif;font-size:1.25rem;margin:3px 0 .7rem;}
+.card-row{display:flex;align-items:center;justify-content:space-between;}
+.card-pr{color:var(--gold);font-size:1.05rem;font-weight:700;}
+.card-pr span{font-size:.72rem;color:var(--muted);}
+.card-st{color:#FFD700;font-size:.82rem;}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.3rem;}
+.srv{background:var(--card);border:1px solid rgba(201,168,76,.13);border-radius:16px;padding:1.8rem;text-align:center;transition:all .3s;position:relative;overflow:hidden;}
+.srv::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .3s;}
+.srv:hover{transform:translateY(-5px);border-color:rgba(201,168,76,.38);}
+.srv:hover::before{transform:scaleX(1);}
+.srv-ico{width:68px;height:68px;border-radius:50%;background:rgba(201,168,76,.1);border:2px solid rgba(201,168,76,.28);display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin:0 auto 1rem;transition:all .3s;}
+.srv:hover .srv-ico{background:rgba(201,168,76,.2);border-color:var(--gold);transform:scale(1.08);}
+.srv-nm{font-size:1.05rem;font-weight:700;margin-bottom:.45rem;}
+.srv-ds{font-size:.82rem;color:var(--muted);line-height:1.6;}
+#transport{padding:5rem 1.5rem;}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;max-width:1100px;margin:0 auto 2.5rem;}
+.ti h3{font-family:'Amiri',serif;font-size:1.75rem;margin-bottom:1rem;}
+.ti p{color:var(--muted);line-height:1.8;font-size:.93rem;}
+.t-bullets{margin-top:1.2rem;display:flex;flex-direction:column;gap:.65rem;}
+.t-b{display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:600;}
+.tv{background:var(--card);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:2rem;text-align:center;position:relative;overflow:hidden;}
+.tv::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.08),transparent 70%);}
+.t-big{font-size:4.5rem;display:block;margin-bottom:.8rem;}
+.tv h4{font-family:'Amiri',serif;font-size:1.35rem;margin-bottom:.5rem;}
+.t-tags{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;}
+.t-tag{background:rgba(201,168,76,.13);color:var(--gold);padding:4px 13px;border-radius:18px;font-size:.76rem;border:1px solid rgba(201,168,76,.28);}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;max-width:1100px;margin:0 auto 2rem;}
+.rc{background:var(--card);border:1px solid rgba(201,168,76,.13);border-radius:13px;padding:1.2rem;display:flex;align-items:center;gap:.9rem;transition:all .3s;cursor:pointer;}
+.rc:hover{border-color:rgba(201,168,76,.45);transform:translateX(-5px);background:rgba(201,168,76,.05);}
+.r-ico{width:52px;height:52px;border-radius:50%;background:rgba(201,168,76,.1);border:2px solid rgba(201,168,76,.22);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.r-ft{font-size:.92rem;font-weight:700;margin-bottom:3px;}
+.r-ar{color:var(--gold);}
+.r-tp{font-size:.76rem;color:var(--muted);}
+.r-bg{background:rgba(201,168,76,.13);color:var(--gold);padding:3px 10px;border-radius:18px;font-size:.7rem;font-weight:700;border:1px solid rgba(201,168,76,.28);white-space:nowrap;margin-right:auto;}
+.t-cta{max-width:1100px;margin:0 auto;background:linear-gradient(135deg,rgba(201,168,76,.14),rgba(13,27,62,.8));border:1px solid rgba(201,168,76,.28);border-radius:18px;padding:2.2rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.t-cta-t h3{font-family:'Amiri',serif;font-size:1.5rem;margin-bottom:.4rem;}
+.t-cta-t p{color:var(--muted);font-size:.88rem;}
+.offer-card{background:var(--card);border:1px solid rgba(201,168,76,.14);border-radius:16px;overflow:hidden;transition:all .3s;}
+.offer-card:hover{transform:translateY(-5px);box-shadow:0 14px 38px rgba(0,0,0,.3);}
+.o-hd{padding:1.4rem;background:linear-gradient(135deg,rgba(201,168,76,.18),rgba(13,27,62,.5));display:flex;justify-content:space-between;align-items:start;}
+.o-ico{font-size:2.3rem;}
+.o-disc{background:var(--red);color:#fff;padding:4px 11px;border-radius:18px;font-size:.82rem;font-weight:700;}
+.o-bd{padding:1.1rem;}
+.o-ttl{font-family:'Amiri',serif;font-size:1.25rem;margin-bottom:.45rem;}
+.o-dsc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem;}
+.o-ft{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.1rem;border-top:1px solid rgba(201,168,76,.1);}
+.o-old{font-size:.82rem;color:var(--muted);text-decoration:line-through;}
+.o-new{font-size:1.1rem;font-weight:700;color:var(--gold);}
+.btn-bk{background:var(--gold);color:var(--deep);border:none;padding:7px 17px;border-radius:18px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .3s;}
+.btn-bk:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(201,168,76,.4);}
+#map-section{padding:5rem 1.5rem;}
+.map-con{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.map-wr{border-radius:18px;overflow:hidden;border:2px solid rgba(201,168,76,.28);box-shadow:0 18px 56px rgba(0,0,0,.38);position:relative;}
+.map-wr iframe{width:100%;height:400px;display:block;border:none;}
+.map-pin{position:absolute;bottom:12px;right:12px;background:rgba(8,12,24,.92);border:1px solid rgba(201,168,76,.38);border-radius:10px;padding:7px 13px;display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--gold);}
+.c-card{background:var(--card);border:1px solid rgba(201,168,76,.2);border-radius:18px;padding:1.8rem;display:flex;flex-direction:column;gap:1.2rem;}
+.ci{display:flex;align-items:center;gap:.9rem;padding:.9rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.1);transition:all .3s;cursor:pointer;text-decoration:none;}
+.ci:hover{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.33);transform:translateX(-4px);}
+.c-ico{width:48px;height:48px;border-radius:11px;background:rgba(201,168,76,.13);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.c-lbl{font-size:.72rem;color:var(--muted);}
+.c-val{font-size:.96rem;font-weight:700;color:var(--white);}
+.testi-card{background:var(--card);border:1px solid rgba(201,168,76,.13);border-radius:16px;padding:1.7rem;transition:all .3s;}
+.testi-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.33);}
+.tq{font-size:1.9rem;color:var(--gold);line-height:1;margin-bottom:.9rem;}
+.tt{font-size:.87rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.ts{color:#FFD700;font-size:.87rem;margin-bottom:.9rem;}
+.ta{display:flex;align-items:center;gap:10px;}
+.tav{width:43px;height:43px;border-radius:50%;background:rgba(201,168,76,.18);display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:2px solid rgba(201,168,76,.28);}
+.tnm{font-weight:700;font-size:.93rem;}
+.tlc{font-size:.73rem;color:var(--muted);}
+#contact{padding:5rem 1.5rem;background:rgba(13,27,62,.25);}
+.c-wrap{max-width:700px;margin:0 auto;background:var(--card);border:1px solid rgba(201,168,76,.2);border-radius:22px;padding:2.8rem;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:.82rem;font-weight:600;color:var(--muted);}
+.fg input,.fg textarea,.fg select{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.18);border-radius:11px;padding:11px 15px;color:var(--white);font-family:'Cairo',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;}
+.fg textarea{resize:vertical;min-height:115px;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.fg select option{background:var(--navy);}
+.btn-sub{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--deep);border:none;border-radius:11px;padding:13px;font-family:'Cairo',sans-serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .3s;margin-top:.8rem;}
+.btn-sub:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.4);}
+.form-ok{display:none;text-align:center;margin-top:.9rem;color:var(--green);font-weight:700;}
+footer{background:rgba(4,6,14,.97);border-top:1px solid rgba(201,168,76,.18);padding:3rem 1.5rem 1.5rem;}
+.fg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2rem;max-width:1100px;margin:0 auto 2rem;}
+.fb p{font-size:.83rem;color:var(--muted);line-height:1.7;margin-top:.9rem;}
+.ft{color:var(--gold);font-weight:700;margin-bottom:.9rem;font-size:.95rem;}
+.fl{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+.fl a{color:var(--muted);text-decoration:none;font-size:.83rem;transition:color .3s;}
+.fl a:hover{color:var(--gold);}
+.f-btm{max-width:1100px;margin:0 auto;padding-top:1.4rem;border-top:1px solid rgba(201,168,76,.1);text-align:center;color:var(--muted);font-size:.78rem;}
+.f-btm span{color:var(--gold);}
+.wa-btn{position:fixed;bottom:2rem;left:2rem;z-index:999;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.7rem;text-decoration:none;box-shadow:0 4px 18px rgba(37,211,102,.5);animation:waPulse 2s infinite;transition:transform .3s;}
+.wa-btn:hover{transform:scale(1.12);}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.5)}50%{box-shadow:0 4px 36px rgba(37,211,102,.8)}}
+.aos{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease;}
+.aos.vis{opacity:1;transform:translateY(0);}
+/* ADMIN */
+.admin-toggle{position:fixed;bottom:2rem;right:2rem;z-index:999;width:50px;height:50px;border-radius:50%;background:rgba(201,168,76,.15);border:2px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;transition:all .3s;}
+.admin-toggle:hover{background:rgba(201,168,76,.3);}
+.admin-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);}
+.admin-overlay.open{display:flex;}
+.admin-box{background:#0D1B3E;border:1px solid rgba(201,168,76,.3);border-radius:20px;width:92%;max-width:820px;max-height:88vh;overflow-y:auto;padding:2rem;}
+.adm-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(201,168,76,.2);}
+.adm-ttl{font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold);}
+.adm-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;transition:color .3s;}
+.adm-close:hover{color:var(--red);}
+.adm-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.atab{padding:7px 16px;border-radius:22px;border:1px solid rgba(201,168,76,.25);background:transparent;color:var(--muted);font-family:'Cairo',sans-serif;font-size:.82rem;cursor:pointer;transition:all .25s;}
+.atab.act{background:var(--gold);color:var(--deep);border-color:var(--gold);font-weight:700;}
+.adm-sec{display:none;}
+.adm-sec.act{display:block;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem;}
+.af{display:flex;flex-direction:column;gap:4px;}
+.af label{font-size:.78rem;color:var(--muted);font-weight:600;}
+.af input,.af select,.af textarea{background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.18);border-radius:9px;padding:9px 13px;color:var(--white);font-family:'Cairo',sans-serif;font-size:.86rem;outline:none;transition:border-color .3s;}
+.af input:focus,.af textarea:focus{border-color:var(--gold);}
+.af select option{background:var(--navy);}
+.af textarea{resize:vertical;min-height:80px;}
+.af.full{grid-column:1/-1;}
+.adm-save{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:var(--deep);border:none;border-radius:10px;padding:11px 28px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .3s;margin-top:.8rem;}
+.adm-save:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(201,168,76,.4);}
+.adm-list{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.2rem;}
+.ali{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.12);border-radius:11px;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.ali-info{flex:1;}
+.ali-nm{font-weight:700;font-size:.93rem;}
+.ali-sub{font-size:.76rem;color:var(--muted);margin-top:2px;}
+.ali-btns{display:flex;gap:.5rem;}
+.btn-ed{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:5px 13px;font-family:'Cairo',sans-serif;font-size:.78rem;cursor:pointer;transition:all .3s;}
+.btn-ed:hover{background:rgba(201,168,76,.3);}
+.btn-dl{background:rgba(231,76,60,.12);color:var(--red);border:1px solid rgba(231,76,60,.3);border-radius:8px;padding:5px 11px;font-family:'Cairo',sans-serif;font-size:.78rem;cursor:pointer;transition:all .3s;}
+.btn-dl:hover{background:rgba(231,76,60,.25);}
+.adm-sep{border:none;border-top:1px solid rgba(201,168,76,.15);margin:1.2rem 0;}
+.st-ok{color:var(--green);font-size:.82rem;font-weight:700;display:none;margin-right:.8rem;}
+/* AI CHAT */
+.ai-fab{position:fixed;bottom:6.5rem;left:2rem;z-index:998;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-d));display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 22px rgba(201,168,76,.45);transition:transform .3s;}
+.ai-fab:hover{transform:scale(1.1);}
+.ai-panel{position:fixed;bottom:11rem;left:2rem;z-index:998;width:320px;background:#0D1B3E;border:1px solid rgba(201,168,76,.3);border-radius:18px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.ai-panel.open{display:flex;}
+.ai-hdr{background:linear-gradient(135deg,var(--gold-d),var(--gold));padding:.9rem 1.1rem;display:flex;align-items:center;gap:.7rem;}
+.ai-hdr-ico{font-size:1.3rem;}
+.ai-hdr-txt{font-size:.88rem;font-weight:700;color:var(--deep);}
+.ai-hdr-sub{font-size:.7rem;color:rgba(10,14,26,.7);}
+.ai-cl{margin-right:auto;background:none;border:none;color:rgba(10,14,26,.6);font-size:1.1rem;cursor:pointer;}
+.ai-msgs{height:260px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem;}
+.ai-msg{max-width:85%;padding:.7rem .9rem;border-radius:12px;font-size:.83rem;line-height:1.5;}
+.ai-msg.bot{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.18);align-self:flex-start;color:var(--white);}
+.ai-msg.user{background:rgba(201,168,76,.25);border:1px solid rgba(201,168,76,.35);align-self:flex-end;color:var(--white);text-align:right;}
+.ai-input-row{padding:.8rem;border-top:1px solid rgba(201,168,76,.15);display:flex;gap:.5rem;}
+.ai-inp{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:8px 12px;color:var(--white);font-family:'Cairo',sans-serif;font-size:.83rem;outline:none;}
+.ai-snd{background:var(--gold);color:var(--deep);border:none;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:.9rem;transition:all .3s;}
+.ai-snd:hover{background:var(--gold-l);}
+/* LOADER */
+.loader{position:fixed;inset:0;z-index:99999;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .6s ease;}
+.loader.gone{opacity:0;pointer-events:none;}
+.l-ring{width:60px;height:60px;border:3px solid rgba(201,168,76,.2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.l-txt{color:var(--gold);font-size:.9rem;font-weight:600;}
+@media(max-width:768px){.nav-links{display:none;}.map-con,.tgrid,.fgrid,.fr{grid-template-columns:1fr;}.h-stats{gap:1.4rem;}.t-cta{flex-direction:column;text-align:center;}.admin-box{padding:1.2rem;}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="l-ring"></div><div class="l-txt">جارٍ التحميل...</div></div>
+<div id="particles"></div>
+<a href="https://wa.me/213672021427" class="wa-btn" id="waBtn" target="_blank">💬</a>
+<div class="ai-fab" id="aiFab">🤖</div>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-hdr">
+    <div class="ai-hdr-ico">✈️</div>
+    <div><div class="ai-hdr-txt">مساعد منصور الذكي</div><div class="ai-hdr-sub">اسألني عن أي رحلة أو خدمة</div></div>
+    <button class="ai-cl" id="aiClose">✕</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="ai-msg bot">مرحباً! أنا مساعدك الذكي لوكالة منصور بن نونة للأسفار. كيف يمكنني مساعدتك؟ 😊</div>
+  </div>
+  <div class="ai-input-row">
+    <input class="ai-inp" id="aiInp" placeholder="اكتب سؤالك هنا..." />
+    <button class="ai-snd" id="aiSnd">➤</button>
+  </div>
+</div>
+<div class="admin-toggle" id="adminBtn">⚙️</div>
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div class="adm-hdr">
+      <div class="adm-ttl">⚙️ لوحة التحكم</div>
+      <button class="adm-close" id="adminClose">✕</button>
+    </div>
+    <div id="adminLogin">
+      <div style="max-width:320px;margin:0 auto;text-align:center;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🔐</div>
+        <p style="color:var(--muted);margin-bottom:1.2rem;font-size:.9rem;">أدخل كلمة المرور للوصول</p>
+        <input type="password" id="passInput" placeholder="كلمة المرور" style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:11px 15px;color:var(--white);font-family:'Cairo',sans-serif;font-size:.9rem;outline:none;margin-bottom:.8rem;">
+        <button class="adm-save" style="width:100%;" onclick="doLogin()">🔓 دخول</button>
+        <div id="passErr" style="color:var(--red);font-size:.8rem;margin-top:.6rem;display:none;">كلمة المرور غير صحيحة</div>
+      </div>
+    </div>
+    <div id="adminContent" style="display:none;">
+      <div class="adm-tabs">
+        <button class="atab act" data-tab="offers" onclick="switchTab(this)">🎁 العروض</button>
+        <button class="atab" data-tab="dests" onclick="switchTab(this)">🌍 الوجهات</button>
+        <button class="atab" data-tab="routes" onclick="switchTab(this)">🚌 المسارات</button>
+        <button class="atab" data-tab="ticker" onclick="switchTab(this)">📢 الشريط</button>
+        <button class="atab" data-tab="settings" onclick="switchTab(this)">⚙️ الإعدادات</button>
+      </div>
+      <!-- OFFERS -->
+      <div class="adm-sec act" id="tab-offers">
+        <div class="adm-list" id="offerList"></div>
+        <hr class="adm-sep">
+        <p style="color:var(--gold);font-weight:700;margin-bottom:.9rem;">➕ إضافة / تعديل عرض</p>
+        <div class="fr"><div class="af"><label>عنوان العرض</label><input id="o_title" placeholder="باقة إسطنبول"></div><div class="af"><label>الأيقونة</label><input id="o_icon" placeholder="✈️🏨"></div></div>
+        <div class="fr"><div class="af"><label>السعر القديم (دج)</label><input id="o_old" type="number"></div><div class="af"><label>السعر الجديد (دج)</label><input id="o_new" type="number"></div></div>
+        <div class="fr"><div class="af"><label>نسبة الخصم</label><input id="o_disc" placeholder="-30%"></div><div class="af"><label>الحالة</label><select id="o_active"><option value="1">نشط ✅</option><option value="0">مخفي 🙈</option></select></div></div>
+        <div class="af full" style="margin-bottom:.8rem;"><label>الوصف</label><textarea id="o_desc"></textarea></div>
+        <input type="hidden" id="o_id">
+        <button class="adm-save" onclick="saveOffer()">💾 حفظ</button><span class="st-ok" id="ok_offer">✅ تم!</span>
+      </div>
+      <!-- DESTS -->
+      <div class="adm-sec" id="tab-dests">
+        <div class="adm-list" id="destList"></div>
+        <hr class="adm-sep">
+        <p style="color:var(--gold);font-weight:700;margin-bottom:.9rem;">➕ إضافة / تعديل وجهة</p>
+        <div class="fr"><div class="af"><label>اسم الوجهة</label><input id="d_name" placeholder="إسطنبول"></div><div class="af"><label>البلد + العلم</label><input id="d_country" placeholder="🇹🇷 تركيا"></div></div>
+        <div class="fr"><div class="af"><label>الأيقونة</label><input id="d_icon" placeholder="🕌"></div><div class="af"><label>لون الخلفية</label><input id="d_bg" placeholder="linear-gradient(135deg,#1a0a2e,#2d1b69)"></div></div>
+        <div class="fr"><div class="af"><label>السعر (دج)</label><input id="d_price" type="number"></div><div class="af"><label>التقييم</label><select id="d_rating"><option>⭐⭐⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐</option></select></div></div>
+        <div class="fr"><div class="af"><label>شارة</label><input id="d_badge" placeholder="الأكثر طلباً"></div><div class="af"><label>لون الشارة</label><select id="d_bc"><option value="">ذهبي</option><option value="badge-hot">أحمر 🔥</option></select></div></div>
+        <input type="hidden" id="d_id">
+        <button class="adm-save" onclick="saveDest()">💾 حفظ</button><span class="st-ok" id="ok_dest">✅ تم!</span>
+      </div>
+      <!-- ROUTES -->
+      <div class="adm-sec" id="tab-routes">
+        <div class="adm-list" id="routeList"></div>
+        <hr class="adm-sep">
+        <p style="color:var(--gold);font-weight:700;margin-bottom:.9rem;">➕ إضافة مسار</p>
+        <div class="fr"><div class="af"><label>من</label><input id="r_from" placeholder="حجاج"></div><div class="af"><label>إلى</label><input id="r_to" placeholder="مستغانم"></div></div>
+        <div class="fr"><div class="af"><label>الأيقونة</label><input id="r_icon" placeholder="🏘️"></div><div class="af"><label>النوع</label><input id="r_type" placeholder="داخل الولاية"></div></div>
+        <div class="af" style="margin-bottom:.8rem;"><label>الشارة</label><input id="r_badge" placeholder="يومي"></div>
+        <input type="hidden" id="r_id">
+        <button class="adm-save" onclick="saveRoute()">💾 حفظ</button><span class="st-ok" id="ok_route">✅ تم!</span>
+      </div>
+      <!-- TICKER -->
+      <div class="adm-sec" id="tab-ticker">
+        <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem;">كل سطر = إعلان واحد في الشريط</p>
+        <div class="af"><label>نصوص الشريط</label><textarea id="tick_input" style="min-height:160px;"></textarea></div>
+        <button class="adm-save" onclick="saveTicker()" style="margin-top:.8rem;">💾 تحديث الشريط</button><span class="st-ok" id="ok_ticker">✅ تم!</span>
+      </div>
+      <!-- SETTINGS -->
+      <div class="adm-sec" id="tab-settings">
+        <div class="fr"><div class="af"><label>اسم الوكالة</label><input id="s_name"></div><div class="af"><label>رقم الهاتف</label><input id="s_phone"></div></div>
+        <div class="fr"><div class="af"><label>البريد الإلكتروني</label><input id="s_email"></div><div class="af"><label>واتساب (مع رمز الدولة)</label><input id="s_wa"></div></div>
+        <div class="fr"><div class="af"><label>الموقع</label><input id="s_loc"></div><div class="af"><label>ساعات العمل</label><input id="s_hrs"></div></div>
+        <div class="af" style="margin-bottom:.8rem;"><label>الشعار التوضيحي</label><input id="s_tag"></div>
+        <button class="adm-save" onclick="saveSettings()">💾 حفظ الإعدادات</button><span class="st-ok" id="ok_settings">✅ تم!</span>
+        <hr class="adm-sep">
+        <button onclick="resetAll()" style="background:rgba(231,76,60,.15);color:var(--red);border:1px solid rgba(231,76,60,.3);border-radius:10px;padding:10px 22px;font-family:'Cairo',sans-serif;font-size:.88rem;cursor:pointer;">🗑️ إعادة تعيين كل البيانات</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <div class="nav-em">✈️</div>
+    <div><div class="nav-br" id="navBrand">منصور بن نونة</div><div class="nav-sb" id="navSub">للأسفار والنقل — حجاج، مستغانم</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#destinations">الوجهات</a></li>
+    <li><a href="#transport">النقل</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#offers">العروض</a></li>
+    <li><a href="#map-section">موقعنا</a></li>
+    <li><a href="#contact">تواصل</a></li>
+    <li><span class="live-badge"><span class="live-dot"></span>مباشر</span></li>
+    <li><a href="tel:0672021427" class="nav-cta" id="navPhone">📞 احجز الآن</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="h-orb o1"></div><div class="h-orb o2"></div>
+  <div class="hero-content">
+    <div class="h-badge">✨ وكالة سياحية ونقل معتمدة — بلدية حجاج، مستغانم</div>
+    <h1 class="h-title">اكتشف العالم مع<br><span>منصور بن نونة</span></h1>
+    <p class="h-sub">أسفار وسياحة ونقل داخل وخارج ولاية مستغانم — نخطط لسفرك، أنت تستمتع بالرحلة</p>
+    <div class="h-btns">
+      <a href="#transport" class="btn-p">🚌 خدمة النقل</a>
+      <a href="#offers" class="btn-o">🌍 العروض السياحية</a>
+    </div>
+    <div class="h-stats">
+      <div class="stat"><span class="stat-n">+5000</span><span class="stat-l">عميل سعيد</span></div>
+      <div class="stat"><span class="stat-n">+150</span><span class="stat-l">وجهة سياحية</span></div>
+      <div class="stat"><span class="stat-n">+15</span><span class="stat-l">سنة خبرة</span></div>
+      <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">دعم مستمر</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap aos" style="padding-top:2rem;">
+  <div class="search-card">
+    <div class="stabs">
+      <button class="stab act" onclick="setStab(this)">✈️ رحلات جوية</button>
+      <button class="stab" onclick="setStab(this)">🏨 باقات سياحية</button>
+      <button class="stab" onclick="setStab(this)">🚌 حجز نقل</button>
+      <button class="stab" onclick="setStab(this)">🕋 عمرة وحج</button>
+    </div>
+    <div class="sgrid">
+      <div class="sf"><label>🛫 من</label><select><option>حجاج — مستغانم</option><option>مستغانم المدينة</option><option>وهران</option><option>الجزائر العاصمة</option></select></div>
+      <div class="sf"><label>🛬 إلى</label><select><option>باريس</option><option>دبي</option><option>إسطنبول</option><option>القاهرة</option><option>مكة المكرمة</option><option>روما</option><option>وهران</option></select></div>
+      <div class="sf"><label>📅 تاريخ الذهاب</label><input type="date"></div>
+      <div class="sf"><label>👥 المسافرون</label><select><option>1 مسافر</option><option>2 مسافرين</option><option>3-5</option><option>+5</option></select></div>
+      <div class="sf"><label>&nbsp;</label><button class="sbtn" onclick="doSearch()">🔍 ابحث</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations" style="padding:5rem 1.5rem;">
+  <div class="sec-hd aos"><span class="sec-lbl">الوجهات</span><div class="divider"></div><h2 class="sec-ttl">أبرز وجهاتنا السياحية</h2><p class="sec-dsc">اختر وجهتك المفضلة من بين أجمل المدن العالمية</p></div>
+  <div class="sec-wrap"><div class="card-grid" id="destGrid"></div></div>
+</section>
+
+<!-- TRANSPORT -->
+<section id="transport" style="background:rgba(13,27,62,.22);">
+  <div class="sec-hd aos" style="padding:5rem 1.5rem 0;"><span class="sec-lbl">خدمة النقل</span><div class="divider"></div><h2 class="sec-ttl">نقل داخل وخارج ولاية مستغانم</h2><p class="sec-dsc">من بلدية حجاج إلى أي وجهة — راحتك وأمانك أولويتنا</p></div>
+  <div class="tgrid aos" style="padding:0 1.5rem;">
+    <div class="ti"><h3>🚌 أسطولنا في خدمتكم</h3><p>نوفر خدمة نقل احترافية وموثوقة انطلاقاً من <strong style="color:var(--gold)">بلدية حجاج</strong> إلى جميع مناطق ولاية مستغانم وخارجها.</p><div class="t-bullets"><div class="t-b"><span>✅</span> سيارات وحافلات حديثة ومكيفة</div><div class="t-b"><span>✅</span> سائقون محترفون وذوو خبرة</div><div class="t-b"><span>✅</span> أسعار تنافسية وشفافة</div><div class="t-b"><span>✅</span> خدمة على مدار الساعة</div><div class="t-b"><span>✅</span> حجز مسبق أو فوري</div></div></div>
+    <div class="tv"><span class="t-big">🚌</span><h4>حجاج ← مستغانم وما وراءها</h4><p style="color:var(--muted);font-size:.88rem;margin-bottom:.8rem;">انطلق بأمان وراحة</p><div class="t-tags"><span class="t-tag">🏙️ نقل حضري</span><span class="t-tag">🛣️ بين الولايات</span><span class="t-tag">✈️ نقل مطاري</span><span class="t-tag">👨‍👩‍👧 رحلات عائلية</span></div></div>
+  </div>
+  <div style="max-width:1100px;margin:2rem auto .8rem;padding:0 1.5rem;"><h3 style="font-family:'Amiri',serif;font-size:1.35rem;color:var(--gold);">🗺️ أبرز المسارات المتاحة</h3></div>
+  <div class="rgrid aos" id="routesGrid" style="padding:0 1.5rem;"></div>
+  <div class="t-cta aos" style="margin:0 1.5rem 5rem;">
+    <div class="t-cta-t"><h3>🚐 احجز رحلتك الآن</h3><p>تواصل معنا مباشرة — نصل إليك في أقرب وقت</p></div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+      <a href="tel:0672021427" class="btn-p" id="ctaPhone" style="text-decoration:none;">📞 0672 02 14 27</a>
+      <a href="https://wa.me/213672021427" class="btn-o" id="ctaWa" style="text-decoration:none;" target="_blank">💬 واتساب</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding:5rem 1.5rem;">
+  <div class="sec-hd aos"><span class="sec-lbl">خدماتنا</span><div class="divider"></div><h2 class="sec-ttl">كل ما تحتاجه لرحلة مثالية</h2></div>
+  <div class="sec-wrap"><div class="srv-grid aos">
+    <div class="srv"><div class="srv-ico">✈️</div><div class="srv-nm">حجز تذاكر الطيران</div><div class="srv-ds">أفضل الأسعار على جميع شركات الطيران العالمية والداخلية</div></div>
+    <div class="srv"><div class="srv-ico">🏨</div><div class="srv-nm">حجز الفنادق</div><div class="srv-ds">اختر من بين آلاف الفنادق بجميع الفئات والأسعار</div></div>
+    <div class="srv"><div class="srv-ico">🕋</div><div class="srv-nm">رحلات العمرة والحج</div><div class="srv-ds">برامج متكاملة بأسعار تنافسية مع خدمة متميزة</div></div>
+    <div class="srv"><div class="srv-ico">🚌</div><div class="srv-nm">تأجير الحافلات</div><div class="srv-ds">أسطول حديث لرحلات المجموعات والمؤسسات</div></div>
+    <div class="srv"><div class="srv-ico">📋</div><div class="srv-nm">تأشيرات السفر</div><div class="srv-ds">مساعدة متخصصة في استخراج التأشيرات لجميع الدول</div></div>
+    <div class="srv"><div class="srv-ico">🌴</div><div class="srv-nm">باقات سياحية</div><div class="srv-ds">برامج شاملة تتضمن الطيران والإقامة والجولات</div></div>
+    <div class="srv"><div class="srv-ico">🛡️</div><div class="srv-nm">تأمين السفر</div><div class="srv-ds">تغطية شاملة لحمايتك خلال رحلتك</div></div>
+    <div class="srv"><div class="srv-ico">🎯</div><div class="srv-nm">رحلات مخصصة</div><div class="srv-ds">نصمم رحلتك الحلم وفق رغباتك وميزانيتك</div></div>
+  </div></div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers" style="padding:5rem 1.5rem;background:rgba(13,27,62,.22);">
+  <div class="sec-hd aos"><span class="sec-lbl">العروض</span><div class="divider"></div><h2 class="sec-ttl">عروض لا تفوّت</h2><p class="sec-dsc">أفضل العروض الحصرية لفترة محدودة</p></div>
+  <div class="sec-wrap"><div class="card-grid" id="offersGrid"></div></div>
+</section>
+
+<!-- MAP -->
+<section id="map-section">
+  <div class="sec-hd aos" style="padding-top:5rem;"><span class="sec-lbl">موقعنا</span><div class="divider"></div><h2 class="sec-ttl">موقعنا وبياناتنا</h2><p class="sec-dsc">بلدية حجاج — ولاية مستغانم، الجزائر</p></div>
+  <div class="map-con aos" style="padding:0 1.5rem 5rem;">
+    <div class="map-wr">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-0.2,35.9,0.9,36.4&layer=mapnik&marker=36.0952,0.3289" allowfullscreen loading="lazy" title="موقع الوكالة — حجاج، مستغانم"></iframe>
+      <div class="map-pin">📍 بلدية حجاج — مستغانم</div>
+    </div>
+    <div class="c-card">
+      <h3 style="font-family:'Amiri',serif;font-size:1.45rem;">بيانات الاتصال</h3>
+      <a href="tel:0672021427" class="ci" id="ci_phone"><div class="c-ico">📞</div><div><div class="c-lbl">الهاتف</div><div class="c-val" id="cv_phone">0672 02 14 27</div></div></a>
+      <a href="/cdn-cgi/l/email-protection#ff9d9a9190929e918cbf98929e9693d19c9092" class="ci" id="ci_email"><div class="c-ico">📧</div><div><div class="c-lbl">البريد الإلكتروني</div><div class="c-val" id="cv_email"><span class="__cf_email__" data-cfemail="d4b6b1babbb9b5baa794b3b9b5bdb8fab7bbb9">[email&#160;protected]</span></div></div></a>
+      <a href="https://wa.me/213672021427" class="ci" id="ci_wa" target="_blank"><div class="c-ico">💬</div><div><div class="c-lbl">واتساب</div><div class="c-val" id="cv_wa">+213 672 02 14 27</div></div></a>
+      <div class="ci"><div class="c-ico">🕐</div><div><div class="c-lbl">ساعات العمل</div><div class="c-val" id="cv_hrs">الأحد – الخميس: 8ص – 5م</div></div></div>
+      <div class="ci"><div class="c-ico">📍</div><div><div class="c-lbl">العنوان</div><div class="c-val" id="cv_loc">بلدية حجاج، ولاية مستغانم</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding:5rem 1.5rem;background:rgba(13,27,62,.22);">
+  <div class="sec-hd aos"><span class="sec-lbl">آراء عملائنا</span><div class="divider"></div><h2 class="sec-ttl">ماذا قالوا عنا</h2></div>
+  <div class="sec-wrap"><div class="card-grid aos">
+    <div class="testi-card"><div class="tq">"</div><div class="tt">خدمة ممتازة من البداية للنهاية، رحلة إسطنبول كانت حلماً أصبح حقيقة. التنظيم كان رائعاً والأسعار منافسة جداً.</div><div class="ts">★★★★★</div><div class="ta"><div class="tav">👨</div><div><div class="tnm">أحمد بن علي</div><div class="tlc">📍 مستغانم</div></div></div></div>
+    <div class="testi-card"><div class="tq">"</div><div class="tt">سافرت مع عائلتي إلى دبي وكان كل شيء مرتباً بشكل احترافي. الفندق والنقل والجولات كل شيء ممتاز.</div><div class="ts">★★★★★</div><div class="ta"><div class="tav">👩</div><div><div class="tnm">فاطمة زهراء</div><div class="tlc">📍 حجاج</div></div></div></div>
+    <div class="testi-card"><div class="tq">"</div><div class="tt">أديت العمرة مع الوكالة وكانت تجربة روحانية رائعة. كل التفاصيل كانت مدروسة ومنظمة، فريق العمل متفانٍ.</div><div class="ts">★★★★★</div><div class="ta"><div class="tav">👴</div><div><div class="tnm">الحاج محمد</div><div class="tlc">📍 مستغانم</div></div></div></div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-hd aos" style="padding-top:5rem;"><span class="sec-lbl">تواصل معنا</span><div class="divider"></div><h2 class="sec-ttl">أرسل لنا رسالة</h2></div>
+  <div class="c-wrap aos">
+    <div class="fgrid">
+      <div class="fg"><label>الاسم الكامل *</label><input id="fn" placeholder="أدخل اسمك"></div>
+      <div class="fg"><label>رقم الهاتف *</label><input id="fp" type="tel" placeholder="05xxxxxxxx"></div>
+      <div class="fg"><label>البريد الإلكتروني</label><input id="fe" type="email" placeholder="example@email.com"></div>
+      <div class="fg"><label>نوع الخدمة</label><select id="fs"><option>-- اختر --</option><option>تذاكر طيران</option><option>حجز فندق</option><option>رحلة عمرة</option><option>باقة سياحية</option><option>نقل داخلي</option><option>نقل خارج الولاية</option><option>تأشيرة سفر</option></select></div>
+      <div class="fg full"><label>رسالتك</label><textarea id="fm" placeholder="تفاصيل طلبك..."></textarea></div>
+    </div>
+    <button class="btn-sub" onclick="sendForm()">📨 إرسال الرسالة</button>
+    <div class="form-ok" id="formOk">✅ تم إرسال رسالتك! سنتواصل معك قريباً.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg-grid">
+    <div class="fb">
+      <div style="display:flex;align-items:center;gap:9px;"><div class="nav-em" style="width:38px;height:38px;font-size:1.1rem;">✈️</div><div class="nav-br" id="footerBrand" style="font-size:1.1rem;">منصور بن نونة للأسفار</div></div>
+      <p>وكالة سفر ونقل معتمدة. خدمات نقل داخل وخارج ولاية مستغانم. مقرنا بلدية حجاج.</p>
+    </div>
+    <div><div class="ft">روابط سريعة</div><ul class="fl"><li><a href="#transport">خدمة النقل</a></li><li><a href="#destinations">الوجهات</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#offers">العروض</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
+    <div><div class="ft">خدماتنا</div><ul class="fl"><li><a href="#">🚌 نقل داخل مستغانم</a></li><li><a href="#">🛣️ نقل خارج الولاية</a></li><li><a href="#">تذاكر الطيران</a></li><li><a href="#">رحلات العمرة</a></li><li><a href="#">تأشيرات السفر</a></li></ul></div>
+    <div><div class="ft">تواصل معنا</div><ul class="fl"><li><a href="tel:0672021427" id="fPhone">📞 0672 02 14 27</a></li><li><a href="/cdn-cgi/l/email-protection#a3c1c6cdcccec2cdd0e3c4cec2cacf8dc0ccce" id="fEmail">📧 <span class="__cf_email__" data-cfemail="e183848f8e8c808f92a1868c80888dcf828e8c">[email&#160;protected]</span></a></li><li><a href="https://wa.me/213672021427" id="fWa">💬 واتساب</a></li><li><a href="#">📍 حجاج، مستغانم</a></li></ul></div>
+  </div>
+  <div class="f-btm"><p>© 2025 <span id="fCopy">منصور بن نونة للأسفار والسياحة</span> — جميع الحقوق محفوظة | آخر تحديث: <span id="lastUp"></span></p></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ═══════════════════════════ DEFAULT DATA ═══════════════════════════
+const DEF = {
+  settings:{name:'منصور بن نونة',phone:'0672 02 14 27',email:'benomans@gmail.com',location:'بلدية حجاج، ولاية مستغانم',hours:'الأحد – الخميس: 8ص – 5م',wa:'213672021427',tagline:'للأسفار والنقل — حجاج، مستغانم'},
+  ticker:['🔥 عرض خاص: رحلة إسطنبول 75,000 دج','✈️ احجز تذكرتك من مستغانم بأفضل الأسعار','🚌 نقل يومي: حجاج ← مستغانم ← وهران','🕋 برنامج عمرة رمضان متاح الآن','📞 للاستفسار: 0672 02 14 27','🌍 +150 وجهة سياحية في متناولك'],
+  offers:[
+    {id:1,icon:'✈️🏨',title:'باقة إسطنبول الشاملة',desc:'7 ليالي + طيران ذهاب وإياب + إفطار + جولات سياحية',oldPrice:107000,newPrice:75000,disc:'-30%',active:1},
+    {id:2,icon:'🕋',title:'عمرة رمضان المبارك',desc:'برنامج عمرة كامل يشمل الطيران والإقامة والتنقلات والمرشد',oldPrice:81000,newPrice:65000,disc:'-20%',active:1},
+    {id:3,icon:'🏖️',title:'شهر العسل في المالديف',desc:'5 ليالي رومانسية في فيلا على الماء مع طيران وخدمات خاصة',oldPrice:200000,newPrice:150000,disc:'-25%',active:1}
+  ],
+  destinations:[
+    {id:1,name:'باريس',country:'🇫🇷 فرنسا',icon:'🗼',bg:'linear-gradient(135deg,#1a1a2e,#16213e)',price:85000,rating:'⭐⭐⭐⭐⭐',badge:'الأكثر طلباً',badgeColor:''},
+    {id:2,name:'إسطنبول',country:'🇹🇷 تركيا',icon:'🕌',bg:'linear-gradient(135deg,#1a0a2e,#2d1b69)',price:75000,rating:'⭐⭐⭐⭐⭐',badge:'',badgeColor:''},
+    {id:3,name:'دبي',country:'🇦🇪 الإمارات',icon:'🏙️',bg:'linear-gradient(135deg,#0a1628,#1e3a5f)',price:95000,rating:'⭐⭐⭐⭐⭐',badge:'عرض خاص',badgeColor:''},
+    {id:4,name:'مكة المكرمة',country:'🇸🇦 السعودية',icon:'🕋',bg:'linear-gradient(135deg,#1a0a0a,#3d1a1a)',price:65000,rating:'⭐⭐⭐⭐⭐',badge:'',badgeColor:''},
+    {id:5,name:'روما',country:'🇮🇹 إيطاليا',icon:'🏟️',bg:'linear-gradient(135deg,#0a1a0a,#1a3d1a)',price:90000,rating:'⭐⭐⭐⭐',badge:'',badgeColor:''},
+    {id:6,name:'القاهرة',country:'🇪🇬 مصر',icon:'🏜️',bg:'linear-gradient(135deg,#1a1200,#3d2e00)',price:55000,rating:'⭐⭐⭐⭐⭐',badge:'جديد',badgeColor:'badge-hot'}
+  ],
+  routes:[
+    {id:1,from:'حجاج',to:'مستغانم',icon:'🏘️',type:'داخل الولاية',badge:'يومي'},
+    {id:2,from:'حجاج',to:'موستاغانم — الشاطئ',icon:'🌊',type:'رحلات ترفيهية',badge:'صيفي'},
+    {id:3,from:'مستغانم',to:'وهران',icon:'🏙️',type:'خارج الولاية',badge:'يومي'},
+    {id:4,from:'مستغانم',to:'مطار وهران',icon:'✈️',type:'نقل مطاري',badge:'حجز مسبق'},
+    {id:5,from:'مستغانم',to:'الجزائر العاصمة',icon:'🏛️',type:'خارج الولاية',badge:'على الطلب'},
+    {id:6,from:'مستغانم',to:'تلمسان / سيدي بلعباس',icon:'🕌',type:'خارج الولاية',badge:'على الطلب'},
+    {id:7,from:'نقل مدرسي وجامعي',to:'',icon:'🎓',type:'داخل مستغانم وضواحيها',badge:'موسمي'},
+    {id:8,from:'نقل المؤسسات والشركات',to:'',icon:'🏢',type:'جميع الوجهات',badge:'عقود'}
+  ]
+};
+
+// ═══════════════════════════ DB ═══════════════════════════
+let DB={settings:{...DEF.settings},ticker:[...DEF.ticker],offers:JSON.parse(JSON.stringify(DEF.offers)),destinations:JSON.parse(JSON.stringify(DEF.destinations)),routes:JSON.parse(JSON.stringify(DEF.routes))};
+
+async function dbGet(k){try{const r=await window.storage.get(k);return r?JSON.parse(r.value):null;}catch{return null;}}
+async function dbSet(k,v){try{await window.storage.set(k,JSON.stringify(v));}catch{}}
+async function loadDB(){for(const k of['settings','ticker','offers','destinations','routes']){const v=await dbGet('msn_'+k);if(v!==null)DB[k]=v;}}
+async function saveDB(k){await dbSet('msn_'+k,DB[k]);document.getElementById('lastUp').textContent=new Date().toLocaleString('ar-DZ');}
+
+// ═══════════════════════════ RENDER ═══════════════════════════
+function fmt(n){return Number(n).toLocaleString('ar-DZ')+' دج';}
+
+function renderTicker(){
+  const html=DB.ticker.map(t=>`<span class="t-item">✦ ${t}</span>`).join('');
+  document.getElementById('tickerTrack').innerHTML=html+html;
+}
+
+function renderSettings(){
+  const s=DB.settings;
+  const els={navBrand:s.name,navSub:s.tagline};
+  for(const[id,v]of Object.entries(els)){const el=document.getElementById(id);if(el)el.textContent=v;}
+  const phone_raw=s.phone.replace(/\s/g,'');
+  const setLink=(id,href,txt)=>{const el=document.getElementById(id);if(!el)return;el.href=href;if(txt)el.textContent=txt;};
+  setLink('navPhone','tel:'+phone_raw,'📞 '+s.phone);
+  setLink('ci_phone','tel:'+phone_raw,null); setLink('ci_email','mailto:'+s.email,null); setLink('ci_wa','https://wa.me/'+s.wa,null);
+  setLink('ctaPhone','tel:'+phone_raw,'📞 '+s.phone); setLink('ctaWa','https://wa.me/'+s.wa,null);
+  setLink('waBtn','https://wa.me/'+s.wa,null);
+  setLink('fPhone','tel:'+phone_raw,'📞 '+s.phone); setLink('fEmail','mailto:'+s.email,'📧 '+s.email); setLink('fWa','https://wa.me/'+s.wa,null);
+  const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  setTxt('cv_phone',s.phone); setTxt('cv_email',s.email); setTxt('cv_wa','+'+s.wa); setTxt('cv_hrs',s.hours); setTxt('cv_loc',s.location);
+  setTxt('footerBrand',s.name+' للأسفار'); setTxt('fCopy',s.name+' للأسفار والسياحة');
+}
+
+function renderDests(){
+  document.getElementById('destGrid').innerHTML=DB.destinations.map(d=>`
+    <div class="card">
+      <div class="card-img" style="background:${d.bg};">${d.icon}${d.badge?`<div class="card-badge ${d.badgeColor||''}">${d.badge}</div>`:''}
+      </div>
+      <div class="card-body">
+        <div class="card-ctr">${d.country}</div>
+        <div class="card-nm">${d.name}</div>
+        <div class="card-row"><div class="card-pr">${fmt(d.price)} <span>/ شخص</span></div><div class="card-st">${d.rating}</div></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderOffers(){
+  const active=DB.offers.filter(o=>o.active==1);
+  document.getElementById('offersGrid').innerHTML=active.map(o=>`
+    <div class="offer-card">
+      <div class="o-hd"><div class="o-ico">${o.icon}</div><div class="o-disc">${o.disc}</div></div>
+      <div class="o-bd"><div class="o-ttl">${o.title}</div><div class="o-dsc">${o.desc}</div></div>
+      <div class="o-ft"><div><div class="o-old">${fmt(o.oldPrice)}</div><div class="o-new">${fmt(o.newPrice)}</div></div>
+      <button class="btn-bk" onclick="bookNow('${o.title.replace(/'/g,"\\'")}')">احجز</button></div>
+    </div>`).join('');
+}
+
+function renderRoutes(){
+  document.getElementById('routesGrid').innerHTML=DB.routes.map(r=>`
+    <div class="rc">
+      <div class="r-ico">${r.icon}</div>
+      <div style="flex:1;"><div class="r-ft">${r.from}${r.to?` <span class="r-ar">⟵</span> ${r.to}`:''}</div><div class="r-tp">${r.type}</div></div>
+      <div class="r-bg">${r.badge}</div>
+    </div>`).join('');
+}
+
+function renderAll(){renderSettings();renderTicker();renderDests();renderOffers();renderRoutes();document.getElementById('lastUp').textContent=new Date().toLocaleString('ar-DZ');}
+
+// ═══════════════════════════ ADMIN ═══════════════════════════
+const PASS='mansour2025';
+document.getElementById('adminBtn').onclick=()=>document.getElementById('adminOverlay').classList.add('open');
+document.getElementById('adminClose').onclick=()=>document.getElementById('adminOverlay').classList.remove('open');
+document.getElementById('passInput').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+function doLogin(){
+  if(document.getElementById('passInput').value===PASS){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminContent').style.display='block';
+    loadAdminData();
+  } else {document.getElementById('passErr').style.display='block';}
+}
+
+function switchTab(btn){
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  document.querySelectorAll('.adm-sec').forEach(s=>s.classList.remove('act'));
+  document.getElementById('tab-'+btn.dataset.tab).classList.add('act');
+}
+
+function loadAdminData(){
+  const s=DB.settings;
+  ['name','phone','email','location','hours','wa','tagline'].forEach(k=>{const el=document.getElementById('s_'+k.replace('location','loc').replace('hours','hrs').replace('tagline','tag').replace('name','name').replace('phone','phone').replace('email','email').replace('wa','wa'));if(el)el.value=s[k];});
+  document.getElementById('s_name').value=s.name;document.getElementById('s_phone').value=s.phone;document.getElementById('s_email').value=s.email;document.getElementById('s_wa').value=s.wa;document.getElementById('s_loc').value=s.location;document.getElementById('s_hrs').value=s.hours;document.getElementById('s_tag').value=s.tagline;
+  document.getElementById('tick_input').value=DB.ticker.join('\n');
+  rebuildAdminLists();
+}
+
+function rebuildAdminLists(){
+  document.getElementById('offerList').innerHTML=DB.offers.map(o=>`<div class="ali"><div class="ali-info"><div class="ali-nm">${o.icon} ${o.title}</div><div class="ali-sub">${o.newPrice.toLocaleString()} دج — ${o.active==1?'✅':'🙈'}</div></div><div class="ali-btns"><button class="btn-ed" onclick="editOffer(${o.id})">✏️</button><button class="btn-dl" onclick="delOffer(${o.id})">🗑️</button></div></div>`).join('');
+  document.getElementById('destList').innerHTML=DB.destinations.map(d=>`<div class="ali"><div class="ali-info"><div class="ali-nm">${d.icon} ${d.name}</div><div class="ali-sub">${d.country} — ${Number(d.price).toLocaleString()} دج</div></div><div class="ali-btns"><button class="btn-ed" onclick="editDest(${d.id})">✏️</button><button class="btn-dl" onclick="delDest(${d.id})">🗑️</button></div></div>`).join('');
+  document.getElementById('routeList').innerHTML=DB.routes.map(r=>`<div class="ali"><div class="ali-info"><div class="ali-nm">${r.icon} ${r.from}${r.to?' → '+r.to:''}</div><div class="ali-sub">${r.type} — ${r.badge}</div></div><div class="ali-btns"><button class="btn-ed" onclick="editRoute(${r.id})">✏️</button><button class="btn-dl" onclick="delRoute(${r.id})">🗑️</button></div></div>`).join('');
+}
+
+function showOk(id){const e=document.getElementById(id);e.style.display='inline';setTimeout(()=>e.style.display='none',2500);}
+
+function editOffer(id){const o=DB.offers.find(x=>x.id===id);if(!o)return;document.getElementById('o_id').value=o.id;document.getElementById('o_title').value=o.title;document.getElementById('o_icon').value=o.icon;document.getElementById('o_old').value=o.oldPrice;document.getElementById('o_new').value=o.newPrice;document.getElementById('o_disc').value=o.disc;document.getElementById('o_desc').value=o.desc;document.getElementById('o_active').value=o.active;}
+function delOffer(id){DB.offers=DB.offers.filter(x=>x.id!==id);saveDB('offers');renderOffers();rebuildAdminLists();}
+async function saveOffer(){const id=document.getElementById('o_id').value;const obj={id:id?parseInt(id):Date.now(),icon:document.getElementById('o_icon').value||'🎁',title:document.getElementById('o_title').value,desc:document.getElementById('o_desc').value,oldPrice:parseInt(document.getElementById('o_old').value)||0,newPrice:parseInt(document.getElementById('o_new').value)||0,disc:document.getElementById('o_disc').value,active:parseInt(document.getElementById('o_active').value)};if(id){const i=DB.offers.findIndex(x=>x.id==id);DB.offers[i]=obj;}else DB.offers.push(obj);document.getElementById('o_id').value='';await saveDB('offers');renderOffers();rebuildAdminLists();showOk('ok_offer');}
+
+function editDest(id){const d=DB.destinations.find(x=>x.id===id);if(!d)return;document.getElementById('d_id').value=d.id;document.getElementById('d_name').value=d.name;document.getElementById('d_country').value=d.country;document.getElementById('d_icon').value=d.icon;document.getElementById('d_bg').value=d.bg;document.getElementById('d_price').value=d.price;document.getElementById('d_rating').value=d.rating;document.getElementById('d_badge').value=d.badge||'';document.getElementById('d_bc').value=d.badgeColor||'';}
+function delDest(id){DB.destinations=DB.destinations.filter(x=>x.id!==id);saveDB('destinations');renderDests();rebuildAdminLists();}
+async function saveDest(){const id=document.getElementById('d_id').value;const obj={id:id?parseInt(id):Date.now(),name:document.getElementById('d_name').value,country:document.getElementById('d_country').value,icon:document.getElementById('d_icon').value||'🌍',bg:document.getElementById('d_bg').value||'linear-gradient(135deg,#0a0e1a,#0d1b3e)',price:parseInt(document.getElementById('d_price').value)||0,rating:document.getElementById('d_rating').value,badge:document.getElementById('d_badge').value,badgeColor:document.getElementById('d_bc').value};if(id){const i=DB.destinations.findIndex(x=>x.id==id);DB.destinations[i]=obj;}else DB.destinations.push(obj);document.getElementById('d_id').value='';await saveDB('destinations');renderDests();rebuildAdminLists();showOk('ok_dest');}
+
+function editRoute(id){const r=DB.routes.find(x=>x.id===id);if(!r)return;document.getElementById('r_id').value=r.id;document.getElementById('r_from').value=r.from;document.getElementById('r_to').value=r.to;document.getElementById('r_icon').value=r.icon;document.getElementById('r_type').value=r.type;document.getElementById('r_badge').value=r.badge;}
+function delRoute(id){DB.routes=DB.routes.filter(x=>x.id!==id);saveDB('routes');renderRoutes();rebuildAdminLists();}
+async function saveRoute(){const id=document.getElementById('r_id').value;const obj={id:id?parseInt(id):Date.now(),from:document.getElementById('r_from').value,to:document.getElementById('r_to').value,icon:document.getElementById('r_icon').value||'🚌',type:document.getElementById('r_type').value,badge:document.getElementById('r_badge').value};if(id){const i=DB.routes.findIndex(x=>x.id==id);DB.routes[i]=obj;}else DB.routes.push(obj);document.getElementById('r_id').value='';await saveDB('routes');renderRoutes();rebuildAdminLists();showOk('ok_route');}
+
+async function saveTicker(){DB.ticker=document.getElementById('tick_input').value.split('\n').map(t=>t.trim()).filter(Boolean);await saveDB('ticker');renderTicker();showOk('ok_ticker');}
+
+async function saveSettings(){DB.settings={name:document.getElementById('s_name').value,phone:document.getElementById('s_phone').value,email:document.getElementById('s_email').value,location:document.getElementById('s_loc').value,hours:document.getElementById('s_hrs').value,wa:document.getElementById('s_wa').value,tagline:document.getElementById('s_tag').value};await saveDB('settings');renderSettings();showOk('ok_settings');}
+
+async function resetAll(){if(!confirm('هل أنت متأكد؟ سيتم حذف جميع التعديلات!'))return;DB={settings:{...DEF.settings},ticker:[...DEF.ticker],offers:JSON.parse(JSON.stringify(DEF.offers)),destinations:JSON.parse(JSON.stringify(DEF.destinations)),routes:JSON.parse(JSON.stringify(DEF.routes))};for(const k of['settings','ticker','offers','destinations','routes'])await saveDB(k);renderAll();loadAdminData();alert('✅ تم إعادة التعيين!');}
+
+// ═══════════════════════════ AI CHAT ═══════════════════════════
+document.getElementById('aiFab').onclick=()=>document.getElementById('aiPanel').classList.toggle('open');
+document.getElementById('aiClose').onclick=()=>document.getElementById('aiPanel').classList.remove('open');
+document.getElementById('aiSnd').onclick=sendAI;
+document.getElementById('aiInp').addEventListener('keydown',e=>{if(e.key==='Enter')sendAI();});
+
+function addMsg(txt,role){const box=document.getElementById('aiMsgs');const d=document.createElement('div');d.className='ai-msg '+role;d.textContent=txt;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+
+async function sendAI(){
+  const inp=document.getElementById('aiInp');const q=inp.value.trim();if(!q)return;
+  inp.value='';addMsg(q,'user');
+  const typing=addMsg('...','bot');
+  const s=DB.settings;
+  const ctx=`أنت مساعد ذكي لوكالة "${s.name}" في بلدية حجاج، ولاية مستغانم، الجزائر. هاتف: ${s.phone}. واتساب: +${s.wa}. إيميل: ${s.email}. عنوان: ${s.location}. ساعات: ${s.hours}. الخدمات: أسفار سياحية، نقل داخل وخارج مستغانم، عمرة وحج، تأشيرات. العروض: ${DB.offers.filter(o=>o.active).map(o=>`${o.title} بـ${o.newPrice.toLocaleString()} دج`).join(' | ')}. أجب بالعربية بشكل مختصر وودي في 2-3 جمل فقط.`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:300,system:ctx,messages:[{role:'user',content:q}]})});
+    const data=await res.json();
+    typing.textContent=data.content?.[0]?.text||`تواصل معنا: 📞 ${s.phone}`;
+  }catch{typing.textContent=`عذراً، يرجى التواصل معنا مباشرة على 📞 ${s.phone}`;}
+}
+
+// ═══════════════════════════ UI ═══════════════════════════
+function setStab(el){document.querySelectorAll('.stab').forEach(t=>t.classList.remove('act'));el.classList.add('act');}
+function doSearch(){const s=DB.settings;alert(`🔍 للحجز الفوري:\n📞 ${s.phone}\n📧 ${s.email}`);}
+function bookNow(dest){const s=DB.settings;alert(`🎉 اخترت: ${dest}\n\n📞 ${s.phone}\n💬 واتساب: +${s.wa}`);}
+function sendForm(){const n=document.getElementById('fn').value,p=document.getElementById('fp').value;if(!n||!p){alert('⚠️ يرجى إدخال الاسم ورقم الهاتف.');return;}const ok=document.getElementById('formOk');ok.style.display='block';['fn','fp','fe','fm'].forEach(id=>document.getElementById(id).value='');setTimeout(()=>ok.style.display='none',5000);}
+
+// ═══════════════════════════ PARTICLES ═══════════════════════════
+function makeParticles(){
+  const box=document.getElementById('particles');
+  for(let i=0;i<20;i++){
+    const el=document.createElement('div');el.className='p';
+    const s=Math.random()*4+1,gold=Math.random()>.6;
+    el.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${gold?`rgba(201,168,76,${Math.random()*.4+.1})`:`rgba(255,255,255,${Math.random()*.12+.04})`};animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    box.appendChild(el);
+  }
+}
+
+// ═══════════════════════════ AOS ═══════════════════════════
+const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*70);obs.unobserve(e.target);}});},{threshold:.08});
+
+// ═══════════════════════════ INIT ═══════════════════════════
+async function init(){
+  makeParticles();
+  await loadDB();
+  renderAll();
+  document.querySelectorAll('.aos').forEach(el=>obs.
